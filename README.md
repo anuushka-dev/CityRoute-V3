@@ -1,8 +1,10 @@
 # CityRoute
 
-**Last-mile delivery routing, road-distance matrices, vehicle routing and driver dispatch over an OpenStreetMap road network.**
+Plan delivery routes, order stops and assign drivers on Kanpur’s street network. FastAPI serves the API and React dashboard together. The repository includes the Kanpur Central OpenStreetMap graph, so the first route needs no map download.
 
-One FastAPI process serves the JSON API *and* the React single-page app on the same origin, and the Kanpur Central road graph ships inside the repository, so a fresh clone answers routing requests without downloading anything.
+[Run locally](QUICKSTART.md) · [Explore the portfolio map](https://anushkadev.vercel.app/#featured) · [Read the engineering log](docs/ENGINEERING-LOG.md)
+
+**How I checked route distances.** On 500 sampled routes, A* matched NetworkX’s Dijkstra distances within one millimeter. The [comparison script](benchmarks/astar_correctness_probe.py) and [recorded results](benchmarks/phase3_docker_results/phase3_astar_correctness_probe.json) show the sample, tolerance and graph used for that run.
 
 [![CityRoute CI](https://github.com/anuushka-dev/CityRoute-V3/actions/workflows/ci.yml/badge.svg)](https://github.com/anuushka-dev/CityRoute-V3/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/anuushka-dev/CityRoute-V3/actions/workflows/codeql.yml/badge.svg)](https://github.com/anuushka-dev/CityRoute-V3/actions/workflows/codeql.yml)
@@ -291,7 +293,7 @@ CityRoute-V3/
 - **The 12.7 MB graph is committed on purpose.** A clone, a CI run and a container build all work with no network access and no Overpass rate limits, which is the difference between a demo that starts and a demo that waits on someone else's API.
 - **Redis is optional.** Defaults point at `redis://localhost:6379/0`; without it, caching and the distributed concurrency limit are skipped, readiness reports `degraded`, and every endpoint still answers.
 - **Nothing in a request path costs money or needs a key.** Routing, matrices, VRP and dispatch run locally over the bundled OpenStreetMap extract; map tiles are standard OSM raster tiles with attribution; metrics are self-hosted Prometheus. The only network dependency is optional graph download.
-- **Benchmarks are committed raw**, not summarised, so any number in the engineering log can be re-derived from the JSON next to it.
+- **Raw benchmark files** accompany the engineering log so readers can check the reported results.
 
 ---
 
