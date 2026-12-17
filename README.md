@@ -16,6 +16,18 @@ Plan delivery routes, order stops and assign drivers on Kanpur’s street networ
 
 ---
 
+## Run in GitHub Codespaces
+
+[Open CityRoute V3 in Codespaces](https://codespaces.new/anuushka-dev/CityRoute-V3). Choose `main`, click **Create codespace**, then open **Terminal → New Terminal** and run this from the repository root.
+
+```sh
+bash .devcontainer/run.sh
+```
+
+When the server is ready, open **Ports → 8010 → Open in Browser**. Choose **Route** on the map and select two points in Kanpur. The API serves the built dashboard on the same port. The container includes a local Redis cache. Check `/health` for graph status or open `/docs` to try the API. Map tiles need internet access.
+
+Press **Ctrl+C** to stop the server. Save your changes and [stop the codespace](https://github.com/codespaces) to end compute usage.
+
 ## Contents
 
 - [What it does](#what-it-does)
